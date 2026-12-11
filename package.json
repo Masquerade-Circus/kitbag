@@ -1,15 +1,19 @@
 {
   "name": "toolroom",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Path access, change detection, deep cloning, freezing, and validation for structured JavaScript values.",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Masquerade-Circus/kitbag.git"
+    "url": "git+https://github.com/Masquerade-Circus/toolroom.git"
   },
   "bugs": {
-    "url": "https://github.com/Masquerade-Circus/kitbag/issues"
+    "url": "https://github.com/Masquerade-Circus/toolroom/issues"
   },
-  "author": "Masquerade Circus",
+  "homepage": "https://github.com/Masquerade-Circus/toolroom#readme",
+  "author": {
+    "name": "Masquerade Circus",
+    "url": "https://masquerade-circus.net"
+  },
   "license": "Apache-2.0",
   "keywords": ["deep-clone", "deep-freeze", "object-path", "change-detection", "validation"],
   "type": "commonjs",

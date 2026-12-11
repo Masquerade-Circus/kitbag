@@ -1,10 +1,10 @@
-# Toolroom
+# ToolRoom
 
-**With Toolroom, your original data stay intact while you try out changes in a draft.** This JavaScript package brings together deep cloning and freezing, nested property access, change detection, and value validation, with no runtime dependencies.
+**With ToolRoom, your original data stay intact while you try out changes in a draft.** This JavaScript package brings together deep cloning and freezing, nested property access, change detection, and value validation, with no runtime dependencies.
 
 ## Quick start: edit a frozen snapshot
 
-Install Toolroom from npm:
+Install ToolRoom from npm:
 
 ```sh
 npm install toolroom
@@ -64,7 +64,7 @@ console.log(isString("Arya")); // true
 
 ### Browser script
 
-The UMD bundle supports CommonJS and AMD. In a page with neither loader, a classic script exposes `Toolroom` without requiring other scripts. Serve `dist/index.min.js` alongside your page as shown below, or use the package path `toolroom@1.0.0/dist/index.min.js` on UNPKG:
+The UMD bundle supports CommonJS and AMD. In a page with neither loader, a classic script exposes `Toolroom` without requiring other scripts. Serve `dist/index.min.js` alongside your page as shown below, or use the package path `toolroom@1.0.1/dist/index.min.js` on UNPKG:
 
 ```html
 <script src="./dist/index.min.js"></script>
@@ -135,7 +135,7 @@ Import these functions from `toolroom`. Use the path helpers to work with nested
 
 ## Develop
 
-1. Fork the [source repository on GitHub](https://github.com/Masquerade-Circus/kitbag) and clone your fork.
+1. Fork the [source repository on GitHub](https://github.com/Masquerade-Circus/toolroom) and clone your fork.
 2. Add or edit the code, tests, or docs for your change.
 3. From the repository root, install dependencies, build, and run the tests:
 
@@ -145,8 +145,10 @@ Import these functions from `toolroom`. Use the path helpers to work with nested
    bun run test
    ```
 
-4. Open a pull request against Toolroom. Explain what changed and how you checked it.
+4. Open a pull request against ToolRoom. Explain what changed and how you checked it.
 
 ## License and origin
 
-Apache-2.0. See [LICENSE](LICENSE). Masquerade Circus extracted these utilities from [Valyrian.js](https://github.com/Masquerade-Circus/valyrian.js) so developers can reuse them in other frameworks and tools.
+ToolRoom is licensed under Apache-2.0. See [LICENSE](LICENSE).
+
+This code was extracted from the Utils module (`valyrian.js/utils`) from [Valyrian.js](https://github.com/Masquerade-Circus/valyrian.js) so other frameworks and tools can reuse its helpers for nested property access, deep cloning and freezing, change detection, and value validation without the framework.
