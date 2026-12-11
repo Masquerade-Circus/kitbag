@@ -17,7 +17,7 @@ await Promise.all([
 
 const bundle = await rollup({ input: "dist/index.mjs" });
 try {
-  const { output: [umd] } = await bundle.generate({ format: "umd", name: "Kitbag", exports: "named" });
+  const { output: [umd] } = await bundle.generate({ format: "umd", name: "Toolroom", exports: "named" });
   const { code } = await transform(umd.code, { minify: true, target: "es2020" });
   await writeFile("dist/index.min.js", code);
 } finally {
@@ -34,4 +34,4 @@ if (types.exitCode !== 0) {
 
 // The ESM entry needs ESM declarations; its re-exports are all named.
 await copyFile("dist/types/index.d.ts", "dist/types/index.d.mts");
-console.log("Built CommonJS, ESM, minified UMD (Kitbag), and TypeScript declarations.");
+console.log("Built CommonJS, ESM, minified UMD (Toolroom), and TypeScript declarations.");

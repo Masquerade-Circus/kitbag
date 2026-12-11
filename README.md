@@ -1,19 +1,17 @@
-# Kitbag
+# Toolroom
 
-**With Kitbag, your original data stay intact while you try out changes in a draft.** This JavaScript package brings together deep cloning and freezing, nested property access, change detection, and value validation, with no runtime dependencies.
+**With Toolroom, your original data stay intact while you try out changes in a draft.** This JavaScript package brings together deep cloning and freezing, nested property access, change detection, and value validation, with no runtime dependencies.
 
 ## Quick start: edit a frozen snapshot
 
-Install Kitbag from npm:
+Install Toolroom from npm:
 
 ```sh
-npm install kitbag
+npm install toolroom
 ```
 
-Save this as `example.mjs` in your project and run `node example.mjs`. Validate a proposed profile name with `isString` and `isEmpty` before applying it to a writable draft. The original stays frozen:
-
 ```js
-import { deepCloneUnfreeze, deepFreeze, get, isEmpty, isString, set } from "kitbag";
+import { deepCloneUnfreeze, deepFreeze, get, isEmpty, isString, set } from "toolroom";
 
 const original = deepFreeze({ profile: { name: "Arya" } });
 const draft = deepCloneUnfreeze(original);
@@ -29,14 +27,12 @@ console.log(get(draft, "profile.name")); // Sansa
 console.log(get(original, "profile.name")); // Arya
 ```
 
-Try this with a settings object of your own. Use `hasChanged` to check whether a plain-object draft differs from the snapshot before saving it.
-
 ## Recognize promise-like results
 
 When a hook can return either a plain value or a promise-like object, pass its return value to `isThenable`. It recognizes a callable `then`, including one inherited by an object or function, without invoking it.
 
 ```js
-import { isThenable } from "kitbag";
+import { isThenable } from "toolroom";
 
 function save() {
   return Promise.resolve("saved");
@@ -59,37 +55,37 @@ console.log(isThenable("saved")); // false
 
 ### Node.js: ESM or CommonJS
 
-Use the `kitbag` entry point for compiled JavaScript. The package declares Node.js 20.9 or later and provides TypeScript declarations for both module formats. The quick start uses ESM. In CommonJS, use `require`:
+Use the `toolroom` entry point for compiled JavaScript. The package declares Node.js 20.9 or later and provides TypeScript declarations for both module formats. The quick start uses ESM. In CommonJS, use `require`:
 
 ```js
-const { isString } = require("kitbag");
+const { isString } = require("toolroom");
 console.log(isString("Arya")); // true
 ```
 
 ### Browser script
 
-Load the UMD bundle from UNPKG. The bundle supports CommonJS and AMD. In a page with neither loader, a classic script exposes `Kitbag` without requiring other scripts:
+The UMD bundle supports CommonJS and AMD. In a page with neither loader, a classic script exposes `Toolroom` without requiring other scripts. Serve `dist/index.min.js` alongside your page as shown below, or use the package path `toolroom@1.0.0/dist/index.min.js` on UNPKG:
 
 ```html
-<script src="https://unpkg.com/kitbag@1.0.0/dist/index.min.js"></script>
+<script src="./dist/index.min.js"></script>
 <script>
-  console.log(Kitbag.get({ profile: { name: "Arya" } }, "profile.name"));
+  console.log(Toolroom.get({ profile: { name: "Arya" } }, "profile.name"));
 </script>
 ```
 
 ### TypeScript source
 
-With Bun or a tool that transpiles TypeScript dependencies, import `kitbag/source` to use the unbundled TypeScript. For ordinary Node.js use `kitbag`, which loads compiled JavaScript.
+With Bun or a tool that transpiles TypeScript dependencies, import `toolroom/source` to use the unbundled TypeScript. For ordinary Node.js use `toolroom`, which loads compiled JavaScript.
 
 ```ts
-import { isFiniteNumber } from "kitbag/source";
+import { isFiniteNumber } from "toolroom/source";
 
 console.log(isFiniteNumber(42)); // true
 ```
 
 ## API
 
-Import these functions from `kitbag`. Use the path helpers to work with nested fields, the copy helpers to keep an original separate from a draft, and the validators to check values before using them.
+Import these functions from `toolroom`. Use the path helpers to work with nested fields, the copy helpers to keep an original separate from a draft, and the validators to check values before using them.
 
 ### Read, write, and select properties
 
@@ -139,7 +135,7 @@ Import these functions from `kitbag`. Use the path helpers to work with nested f
 
 ## Develop
 
-1. Fork [Kitbag on GitHub](https://github.com/Masquerade-Circus/kitbag) and clone your fork.
+1. Fork the [source repository on GitHub](https://github.com/Masquerade-Circus/kitbag) and clone your fork.
 2. Add or edit the code, tests, or docs for your change.
 3. From the repository root, install dependencies, build, and run the tests:
 
@@ -149,7 +145,7 @@ Import these functions from `kitbag`. Use the path helpers to work with nested f
    bun run test
    ```
 
-4. Open a pull request against Kitbag. Explain what changed and how you checked it.
+4. Open a pull request against Toolroom. Explain what changed and how you checked it.
 
 ## License and origin
 

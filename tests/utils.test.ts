@@ -12,9 +12,9 @@ import {
   isString,
   isThenable,
   set,
-} from "kitbag";
+} from "toolroom";
 
-describe("kitbag", () => {
+describe("toolroom", () => {
   describe("get", () => {
     it("should respect falsy default values", () => {
       const value = { profile: { name: "Arya" } };
@@ -42,11 +42,11 @@ describe("kitbag", () => {
         const target = new Target();
         const sibling = new Target();
 
-        set(target, `${segment}.kitbagTestMarker`, true);
+        set(target, `${segment}.toolroomTestMarker`, true);
 
         expect(Reflect.ownKeys(target), segment).toEqual([]);
-        expect(Reflect.has(sibling, "kitbagTestMarker"), segment).toBe(false);
-        expect(Reflect.has({}, "kitbagTestMarker"), segment).toBe(false);
+        expect(Reflect.has(sibling, "toolroomTestMarker"), segment).toBe(false);
+        expect(Reflect.has({}, "toolroomTestMarker"), segment).toBe(false);
       }
     });
 

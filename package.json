@@ -1,5 +1,5 @@
 {
-  "name": "kitbag",
+  "name": "toolroom",
   "version": "1.0.0",
   "description": "Path access, change detection, deep cloning, freezing, and validation for structured JavaScript values.",
   "repository": {
