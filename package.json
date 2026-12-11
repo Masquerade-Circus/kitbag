@@ -1,0 +1,65 @@
+{
+  "name": "kitbag",
+  "version": "1.0.0",
+  "description": "Path access, change detection, deep cloning, freezing, and validation for structured JavaScript values.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Masquerade-Circus/kitbag.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Masquerade-Circus/kitbag/issues"
+  },
+  "author": "Masquerade Circus",
+  "license": "Apache-2.0",
+  "keywords": ["deep-clone", "deep-freeze", "object-path", "change-detection", "validation"],
+  "type": "commonjs",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "unpkg": "./dist/index.min.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/types/index.d.mts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/types/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "default": "./dist/index.mjs"
+    },
+    "./source": "./src/index.ts"
+  },
+  "files": ["src/", "dist/"],
+  "scripts": {
+    "test": "bun test",
+    "build": "bun run scripts/build.ts",
+    "release": "release-it"
+  },
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "esbuild": "0.28.2",
+    "release-it": "20.2.1",
+    "rollup": "4.70.2",
+    "typescript": "6.0.3"
+  },
+  "release-it": {
+    "hooks": {
+      "before:bump": ["bun run build", "bun run test"]
+    },
+    "git": {
+      "requireCleanWorkingDir": false,
+      "tagName": "v${version}"
+    },
+    "npm": {
+      "publish": true,
+      "tag": "latest"
+    }
+  }
+}
