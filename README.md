@@ -1,6 +1,6 @@
-# kitbag
+# Kitbag
 
-**Keep the original. Edit the draft.** Freeze a settings snapshot, make a writable copy, and update a nested field without changing the original. Kitbag gives you path access, change detection, cloning, freezing, and value checks in one JavaScript package with no runtime dependencies.
+**With Kitbag, your original data stay intact while you try out changes in a draft.** This JavaScript package brings together deep cloning and freezing, nested property access, change detection, and value validation, with no runtime dependencies.
 
 ## Quick start: edit a frozen snapshot
 
