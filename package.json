@@ -1,6 +1,6 @@
 {
   "name": "toolroom",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Path access, change detection, deep cloning, freezing, and validation for structured JavaScript values.",
   "repository": {
     "type": "git",

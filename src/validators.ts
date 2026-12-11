@@ -32,7 +32,7 @@ export function isFunction(value: any): value is Function {
   return is<Function>(value, "function");
 }
 
-// Extracted from Valyrian.js to share its thenable detection contract.
+// Extracted from Valyrian.js.
 export function isThenable(value: unknown): value is PromiseLike<unknown> {
   return (
     value !== null &&
